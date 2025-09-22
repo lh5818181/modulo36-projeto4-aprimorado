@@ -1,4 +1,4 @@
-package com.luisjpa.repository;
+package com.luisjpa.repository.jpa;
 
 import com.luisjpa.domain.Cliente;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -8,5 +8,6 @@ import java.util.Optional;
 
 @Repository
 public interface ClienteRepository extends JpaRepository<Cliente, Long> {
+
     Optional<Cliente> findByCpf(Long cpf);
 }

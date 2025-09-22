@@ -1,16 +1,19 @@
-// src/test/java/com/luisjpa/service/ClienteServiceTest.java
 package com.luisjpa.service;
 
-import com.luisjpa.Projeto4JpaApplication;
-import com.luisjpa.domain.Cliente;
-import com.luisjpa.repository.ClienteRepository;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.*;
+import com.luisjpa.Projeto4MongodbApplication;
+import com.luisjpa.domain.Cliente;
+import com.luisjpa.repository.jpa.ClienteRepository;
 
-@SpringBootTest(classes = Projeto4JpaApplication.class)
+@SpringBootTest(classes = Projeto4MongodbApplication.class)
 public class ClienteServiceTest {
 
     @Autowired

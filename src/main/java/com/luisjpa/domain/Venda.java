@@ -49,6 +49,62 @@ public class Venda {
     @Column(name = "STATUS_VENDA")
     private Status status;
 
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public Set<ProdutoQuantidade> getProdutos() {
+        return produtos;
+    }
+
+    public void setProdutos(Set<ProdutoQuantidade> produtos) {
+        this.produtos = produtos;
+    }
+
+    public BigDecimal getValorTotal() {
+        return valorTotal;
+    }
+
+    public void setValorTotal(BigDecimal valorTotal) {
+        this.valorTotal = valorTotal;
+    }
+
+    public Instant getDataVenda() {
+        return dataVenda;
+    }
+
+    public void setDataVenda(Instant dataVenda) {
+        this.dataVenda = dataVenda;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public enum Status {
         INICIADA, CONCLUIDA, CANCELADA;
 

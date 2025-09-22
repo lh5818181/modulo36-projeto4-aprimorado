@@ -8,9 +8,9 @@
         <relativePath/>
     </parent>
     <groupId>com.luisjpa</groupId>
-    <artifactId>projeto-4-jpa</artifactId>
+    <artifactId>projeto-4-mongodb</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>projeto-4-jpa</name>
+    <name>projeto-4-mongodb</name>
     <description>Projeto 4 com JPA e Spring Boot</description>
 
     <properties>
@@ -22,11 +22,15 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
-
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
 
         <dependency>

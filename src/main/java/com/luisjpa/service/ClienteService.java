@@ -1,7 +1,7 @@
 package com.luisjpa.service;
 
 import com.luisjpa.domain.Cliente;
-import com.luisjpa.repository.ClienteRepository;
+import com.luisjpa.repository.jpa.ClienteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +13,7 @@ public class ClienteService {
     @Autowired
     private ClienteRepository clienteRepository;
 
-    public Cliente cadastrar(Cliente cliente) {
+    public Cliente salvar(Cliente cliente) {
         return clienteRepository.save(cliente);
     }
 

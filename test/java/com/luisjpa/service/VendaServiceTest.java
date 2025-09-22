@@ -1,27 +1,29 @@
 package com.luisjpa.service;
 
-import com.luisjpa.Projeto4JpaApplication;
-import com.luisjpa.domain.Cliente;
-import com.luisjpa.domain.Produto;
-import com.luisjpa.domain.ProdutoQuantidade;
-import com.luisjpa.domain.Venda;
-import com.luisjpa.repository.ClienteRepository;
-import com.luisjpa.repository.ProdutoRepository;
-import com.luisjpa.repository.VendaRepository;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
-@SpringBootTest(classes = Projeto4JpaApplication.class)
+import com.luisjpa.Projeto4MongodbApplication;
+import com.luisjpa.domain.Cliente;
+import com.luisjpa.domain.Produto;
+import com.luisjpa.domain.ProdutoQuantidade;
+import com.luisjpa.domain.Venda;
+import com.luisjpa.repository.jpa.ClienteRepository;
+import com.luisjpa.repository.jpa.ProdutoRepository;
+import com.luisjpa.repository.jpa.VendaRepository;
+
+@SpringBootTest(classes = Projeto4MongodbApplication.class)
 @Transactional
 public class VendaServiceTest {
 

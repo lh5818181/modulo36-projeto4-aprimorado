@@ -1,12 +1,12 @@
+// src/main/java/com/luisjpa/service/VendaService.java
 package com.luisjpa.service;
 
 import com.luisjpa.domain.Venda;
-import com.luisjpa.repository.VendaRepository;
-
-import jakarta.transaction.Transactional;
-
+import com.luisjpa.repository.jpa.VendaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.math.BigDecimal;
 
 @Service

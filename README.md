@@ -1,6 +1,8 @@
-# Projeto 4 com Spring Boot + JPA
+# Projeto 4 com Spring Boot, JPA e MongoDB
 
-Este projeto é uma refatoração de um sistema de vendas que inicialmente usava JDBC, agora com a camada de persistência baseada em **JPA (Java Persistence API)** e **Spring Boot**. A mudança simplifica a gestão de dados, substituindo o código manual do JDBC por interfaces automáticas do **Spring Data JPA**.
+Este projeto é uma evolução do projeto anterior, agora configurado para trabalhar com **dois bancos de dados simultaneamente**: **PostgreSQL** (relacional) para os dados principais e **MongoDB** (documental) para o armazenamento de logs.
+
+Ele demonstra o uso de **Spring Data JPA** e **Spring Data MongoDB** em uma única aplicação Spring Boot, mostrando como gerenciar persistência híbrida.
 
 ### **Tecnologias Utilizadas**
 
@@ -9,49 +11,43 @@ Este projeto é uma refatoração de um sistema de vendas que inicialmente usava
 * **Maven**
 * **JPA / Hibernate**
 * **PostgreSQL**
+* **Spring Data MongoDB**
+* **MongoDB**
 * **Lombok**
 
-### **Entidades e Relacionamentos**
+### **Modelagem de Dados**
 
-O projeto simula um sistema de vendas com as seguintes entidades e seus relacionamentos:
+-   **PostgreSQL**: Armazena as entidades de negócio principais (`Cliente`, `Produto`, `Venda`, `ProdutoQuantidade`) com seus relacionamentos complexos.
+-   **MongoDB**: Armazena a entidade `LogDeAcesso` de forma independente, utilizando o modelo de documento, ideal para dados semi-estruturados ou logs.
 
-* **Cliente**: Entidade que representa o cliente.
-* **Produto**: Entidade que representa um produto do catálogo.
-* **Venda**: Representa uma transação de venda.
-  * Relacionamento **`Many-to-One`** com `Cliente` (uma venda tem um cliente).
-  * Relacionamento **`One-to-Many`** com `ProdutoQuantidade` (uma venda pode ter vários produtos).
-* **ProdutoQuantidade**: Entidade de junção que registra a quantidade e o valor de um produto em uma venda.
-  * Relacionamento **`Many-to-One`** com `Produto` (um item se refere a um produto).
-  * Relacionamento **`Many-to-One`** com `Venda` (um item pertence a uma venda específica).
+### **Estrutura do Projeto**
 
-### **Configuração do Ambiente**
-
-1.  **Banco de Dados PostgreSQL**: Crie um banco de dados e configure a conexão no arquivo `application.properties`.
-2.  **`application.properties`**:
-
-    ```properties
-    # Configuração do PostgreSQL
-    spring.datasource.url=jdbc:postgresql://localhost:5432/nome_do_seu_banco
-    spring.datasource.username=seu_usuario
-    spring.datasource.password=sua_senha
-    spring.datasource.driver-class-name=org.postgresql.Driver
-
-    # Configuração do JPA/Hibernate
-    spring.jpa.hibernate.ddl-auto=update
-    spring.jpa.show-sql=true
-    spring.jpa.properties.hibernate.format_sql=true
-    ```
-
-    *A propriedade `spring.jpa.hibernate.ddl-auto=update` fará com que o Hibernate crie as tabelas automaticamente na primeira execução.*
+-   `src/main/java/com/luisjpa/domain`: Contém as entidades para ambos os bancos.
+-   `src/main/java/com/luisjpa/repository/jpa`: Repositórios para o PostgreSQL.
+-   `src/main/java/com/luisjpa/repository/mongo`: Repositórios para o MongoDB.
+-   `src/main/resources/application.properties`: Configurações de conexão para ambos os bancos de dados.
+-   `pom.xml`: Gerencia as dependências para JPA, PostgreSQL e MongoDB.
 
 ### **Como Executar o Projeto**
 
-1.  Abra o terminal na pasta raiz do projeto (`projeto-4-jpa`).
-2.  Execute o comando do Maven:
+1.  **Configure os Bancos de Dados**:
+    * Garanta que o PostgreSQL e o MongoDB (localmente ou via Docker) estejam em execução.
+    * Crie os bancos de dados.
+    * Atualize as credenciais no arquivo `application.properties`.
 
+2.  **Execute a Aplicação**:
     ```bash
     mvn spring-boot:run
     ```
+
+3.  **Execute os Testes Unitários**:
+    ```bash
+    mvn test
+    ```
+
+### **Versionamento**
+
+Este projeto está pronto para ser versionado no GitHub. O `.gitignore` garante que arquivos desnecessários não sejam enviados.
 
 ## Contato
 

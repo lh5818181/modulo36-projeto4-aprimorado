@@ -1,4 +1,4 @@
-package com.luisjpa.repository;
+package com.luisjpa.repository.jpa;
 
 import com.luisjpa.domain.ProdutoQuantidade;
 import org.springframework.data.jpa.repository.JpaRepository;
